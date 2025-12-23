@@ -1,0 +1,195 @@
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Wrench, Euro, Menu, X } from 'lucide-react';
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const navItems = [
+    { 
+      id: 'sluzby', 
+      label: 'Služby', 
+      icon: <Wrench className="w-5 h-5" />, 
+      highlight: false, 
+      highlightColor: '', 
+      href: '/#sluzby', 
+      external: false 
+    },
+    { 
+      id: 'cennik', 
+      label: 'Cenník', 
+      icon: <Euro className="w-5 h-5" />, 
+      highlight: false, 
+      highlightColor: '', 
+      href: '/#cennik', 
+      external: false 
+    },
+    { 
+      id: 'tipy', 
+      label: '🎁 7 TRIKOV ZADARMO', 
+      icon: null, 
+      highlight: true, 
+      highlightColor: 'yellow',
+      href: '/tipy', 
+      external: true 
+    },
+    { 
+      id: 'vykup-apple', 
+      label: '🍎 VÝKUP APPLE', 
+      icon: null, 
+      highlight: true, 
+      highlightColor: 'orange',
+      href: '/vykup-apple', 
+      external: true 
+    },
+  ];
+
+  const getButtonClasses = (highlight: boolean, color: string) => {
+    if (!highlight) {
+      return 'bg-blue-700 hover:bg-blue-600 text-white hover:scale-105';
+    }
+    
+    if (color === 'yellow') {
+      const shouldPulse = location.pathname !== '/tipy';
+      return `bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 hover:from-yellow-300 hover:to-yellow-400 hover:scale-110 font-black shadow-lg shadow-yellow-500/50 ${shouldPulse ? 'animate-pulse' : ''}`;
+    }
+    
+    if (color === 'orange') {
+      const shouldBounce = location.pathname !== '/vykup-apple';
+      return `bg-gradient-to-r from-orange-500 to-red-600 text-white hover:from-orange-400 hover:to-red-500 hover:scale-110 font-black shadow-lg shadow-orange-500/50 ${shouldBounce ? 'animate-bounce' : ''}`;
+    }
+    
+    return 'bg-blue-700 hover:bg-blue-600 text-white';
+  };
+
+  const getMobileButtonClasses = (highlight: boolean, color: string) => {
+    if (!highlight) {
+      return 'bg-blue-800 hover:bg-blue-700 text-white';
+    }
+    
+    if (color === 'yellow') {
+      return 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 hover:from-yellow-300 hover:to-yellow-400 font-black shadow-md';
+    }
+    
+    if (color === 'orange') {
+      return 'bg-gradient-to-r from-orange-500 to-red-600 text-white hover:from-orange-400 hover:to-red-500 font-black shadow-md';
+    }
+    
+    return 'bg-blue-800 hover:bg-blue-700 text-white';
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 shadow-md backdrop-blur-sm bg-opacity-90">
+      {/* Hlavný navbar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link to="/" className="text-white font-bold text-xl sm:text-2xl flex items-center gap-2 hover:scale-105 transition-transform">
+            <span className="text-3xl">🔧</span>
+            Fixanto
+          </Link>
+
+          {/* Desktop menu - LEN PODSTATNÉ VECI */}
+          <div className="hidden md:flex space-x-4">
+            {navItems.map(({ id, label, icon, highlight, highlightColor, href, external }) => (
+              external ? (
+                <Link
+                  key={id}
+                  to={href}
+                  className={`
+                    flex items-center gap-2 px-5 py-2 rounded-full font-semibold shadow-lg transition-all duration-300
+                    ${getButtonClasses(highlight, highlightColor)}
+                  `}
+                >
+                  {icon}
+                  {label}
+                </Link>
+              ) : (
+                <a
+                  key={id}
+                  href={href}
+                  className={`
+                    flex items-center gap-2 px-5 py-2 rounded-full font-semibold shadow-lg transition-all duration-300
+                    ${getButtonClasses(highlight, highlightColor)}
+                  `}
+                >
+                  {icon}
+                  {label}
+                </a>
+              )
+            ))}
+          </div>
+
+          {/* Mobile hamburger */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-white focus:outline-none hover:bg-blue-700 p-2 rounded-lg transition"
+              aria-label="Menu"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ✅ MOBILNÉ CTA TLAČIDLÁ - sticky pod navbarom */}
+      <div className="md:hidden bg-gradient-to-r from-blue-800 to-blue-900 border-t border-blue-700 px-4 py-3 shadow-lg">
+        <div className="flex gap-2">
+          <Link
+            to="/tipy"
+            className="flex-1 bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 px-4 py-3 rounded-xl font-black text-sm hover:from-yellow-300 hover:to-yellow-400 transition-all shadow-md hover:shadow-lg hover:scale-105 text-center"
+          >
+            🎁 7 TRIKOV
+          </Link>
+          <Link
+            to="/vykup-apple"
+            className="flex-1 bg-gradient-to-r from-orange-500 to-red-600 text-white px-4 py-3 rounded-xl font-black text-sm hover:from-orange-400 hover:to-red-500 transition-all shadow-md hover:shadow-lg hover:scale-105 text-center"
+          >
+            🍎 VÝKUP
+          </Link>
+        </div>
+      </div>
+
+      {/* Mobile menu - dropdown */}
+      {isOpen && (
+        <div className="md:hidden bg-gradient-to-b from-blue-900 to-blue-950 border-t border-blue-700 shadow-xl">
+          <div className="flex flex-col space-y-2 px-4 py-4">
+            {navItems.map(({ id, label, icon, highlight, highlightColor, href, external }) => {
+              // Preskočiť 7 TRIKOV a Výkup Apple (už sú hore ako sticky CTA)
+              if (id === 'tipy' || id === 'vykup-apple') return null;
+              
+              return external ? (
+                <Link
+                  key={id}
+                  to={href}
+                  onClick={() => setIsOpen(false)}
+                  className={`
+                    flex items-center gap-3 w-full px-4 py-3 rounded-xl font-semibold transition-all hover:scale-105
+                    ${getMobileButtonClasses(highlight, highlightColor)}
+                  `}
+                >
+                  {icon}
+                  {label}
+                </Link>
+              ) : (
+                <a
+                  key={id}
+                  href={href}
+                  onClick={() => setIsOpen(false)}
+                  className={`
+                    flex items-center gap-3 w-full px-4 py-3 rounded-xl font-semibold transition-all hover:scale-105
+                    ${getMobileButtonClasses(highlight, highlightColor)}
+                  `}
+                >
+                  {icon}
+                  {label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}

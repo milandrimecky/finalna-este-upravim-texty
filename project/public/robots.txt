@@ -1,0 +1,22 @@
+# Fixanto.sk robots.txt - SEO optimalizované
+User-agent: *
+Allow: /
+
+# Blokuj ebook stránku (len pre registrovaných)
+Disallow: /ebook-7-trikov
+Disallow: /ebook-7-trikov/
+Disallow: /*.pdf$
+
+# Blokuj súkromné súbory
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /node_modules/
+
+# Povolené pre všetkých
+Allow: /images/
+Allow: /tipy
+Allow: /vykup-apple
+
+# Sitemap
+Sitemap: https://fixanto.sk/sitemap.xml
